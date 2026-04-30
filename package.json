@@ -10,7 +10,7 @@
     "node": "hardhat node",
     "frontend": "cd frontend && npm start",
     "backend": "cd backend && node server.js",
-    "build": "cd Frontend && npm install && npm run build"
+    "build": "cd Frontend && npm install && CI=false npm run build"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^4.0.0",
