@@ -1,0 +1,277 @@
+{
+  "address": "",
+  "abi": [
+    { "type": "constructor", "inputs": [], "stateMutability": "nonpayable" },
+    {
+      "type": "event",
+      "name": "AccessGranted",
+      "anonymous": false,
+      "inputs": [
+        { "indexed": true, "internalType": "address", "name": "patient", "type": "address" },
+        { "indexed": true, "internalType": "address", "name": "grantee", "type": "address" },
+        { "indexed": false, "internalType": "uint256", "name": "expiresAt", "type": "uint256" }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "AccessRevoked",
+      "anonymous": false,
+      "inputs": [
+        { "indexed": true, "internalType": "address", "name": "patient", "type": "address" },
+        { "indexed": true, "internalType": "address", "name": "grantee", "type": "address" }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "AuditLogged",
+      "anonymous": false,
+      "inputs": [
+        { "indexed": true, "internalType": "uint256", "name": "auditId", "type": "uint256" },
+        { "indexed": false, "internalType": "address", "name": "actor", "type": "address" },
+        { "indexed": false, "internalType": "string", "name": "action", "type": "string" },
+        { "indexed": false, "internalType": "uint256", "name": "timestamp", "type": "uint256" }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "RecordAccessed",
+      "anonymous": false,
+      "inputs": [
+        { "indexed": true, "internalType": "address", "name": "accessor", "type": "address" },
+        { "indexed": true, "internalType": "address", "name": "patient", "type": "address" },
+        { "indexed": true, "internalType": "uint256", "name": "recordId", "type": "uint256" }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "RecordUploaded",
+      "anonymous": false,
+      "inputs": [
+        { "indexed": true, "internalType": "address", "name": "patient", "type": "address" },
+        { "indexed": true, "internalType": "uint256", "name": "recordId", "type": "uint256" },
+        { "indexed": false, "internalType": "string", "name": "ipfsHash", "type": "string" },
+        { "indexed": false, "internalType": "string", "name": "recordType", "type": "string" }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "UserRegistered",
+      "anonymous": false,
+      "inputs": [
+        { "indexed": true, "internalType": "address", "name": "user", "type": "address" },
+        { "indexed": false, "internalType": "enum EHRSystem.Role", "name": "role", "type": "uint8" },
+        { "indexed": false, "internalType": "string", "name": "name", "type": "string" }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "accessGrants",
+      "stateMutability": "view",
+      "inputs": [
+        { "internalType": "address", "name": "", "type": "address" },
+        { "internalType": "address", "name": "", "type": "address" }
+      ],
+      "outputs": [
+        { "internalType": "address", "name": "grantee", "type": "address" },
+        { "internalType": "uint256", "name": "grantedAt", "type": "uint256" },
+        { "internalType": "uint256", "name": "expiresAt", "type": "uint256" },
+        { "internalType": "bool", "name": "isActive", "type": "bool" }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "auditLog",
+      "stateMutability": "view",
+      "inputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+      "outputs": [
+        { "internalType": "address", "name": "actor", "type": "address" },
+        { "internalType": "string", "name": "action", "type": "string" },
+        { "internalType": "address", "name": "subject", "type": "address" },
+        { "internalType": "uint256", "name": "recordId", "type": "uint256" },
+        { "internalType": "uint256", "name": "timestamp", "type": "uint256" }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "checkAccess",
+      "stateMutability": "view",
+      "inputs": [
+        { "internalType": "address", "name": "_patient", "type": "address" },
+        { "internalType": "address", "name": "_accessor", "type": "address" }
+      ],
+      "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }]
+    },
+    {
+      "type": "function",
+      "name": "deactivateRecord",
+      "stateMutability": "nonpayable",
+      "inputs": [{ "internalType": "uint256", "name": "_recordId", "type": "uint256" }],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "deactivateUser",
+      "stateMutability": "nonpayable",
+      "inputs": [{ "internalType": "address", "name": "_user", "type": "address" }],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "getAuditCount",
+      "stateMutability": "view",
+      "inputs": [],
+      "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }]
+    },
+    {
+      "type": "function",
+      "name": "getAuditEntry",
+      "stateMutability": "view",
+      "inputs": [{ "internalType": "uint256", "name": "_id", "type": "uint256" }],
+      "outputs": [
+        {
+          "components": [
+            { "internalType": "address", "name": "actor", "type": "address" },
+            { "internalType": "string", "name": "action", "type": "string" },
+            { "internalType": "address", "name": "subject", "type": "address" },
+            { "internalType": "uint256", "name": "recordId", "type": "uint256" },
+            { "internalType": "uint256", "name": "timestamp", "type": "uint256" }
+          ],
+          "internalType": "struct EHRSystem.AuditEntry",
+          "name": "",
+          "type": "tuple"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getPatientRecordIds",
+      "stateMutability": "view",
+      "inputs": [{ "internalType": "address", "name": "_patient", "type": "address" }],
+      "outputs": [{ "internalType": "uint256[]", "name": "", "type": "uint256[]" }]
+    },
+    {
+      "type": "function",
+      "name": "getRecord",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        { "internalType": "address", "name": "_patient", "type": "address" },
+        { "internalType": "uint256", "name": "_recordId", "type": "uint256" }
+      ],
+      "outputs": [
+        {
+          "components": [
+            { "internalType": "uint256", "name": "id", "type": "uint256" },
+            { "internalType": "string", "name": "ipfsHash", "type": "string" },
+            { "internalType": "string", "name": "recordType", "type": "string" },
+            { "internalType": "string", "name": "description", "type": "string" },
+            { "internalType": "address", "name": "uploadedBy", "type": "address" },
+            { "internalType": "uint256", "name": "timestamp", "type": "uint256" },
+            { "internalType": "bool", "name": "isActive", "type": "bool" }
+          ],
+          "internalType": "struct EHRSystem.MedicalRecord",
+          "name": "",
+          "type": "tuple"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "grantAccess",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        { "internalType": "address", "name": "_grantee", "type": "address" },
+        { "internalType": "uint256", "name": "_durationSeconds", "type": "uint256" }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "owner",
+      "stateMutability": "view",
+      "inputs": [],
+      "outputs": [{ "internalType": "address", "name": "", "type": "address" }]
+    },
+    {
+      "type": "function",
+      "name": "records",
+      "stateMutability": "view",
+      "inputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+      "outputs": [
+        { "internalType": "uint256", "name": "id", "type": "uint256" },
+        { "internalType": "string", "name": "ipfsHash", "type": "string" },
+        { "internalType": "string", "name": "recordType", "type": "string" },
+        { "internalType": "string", "name": "description", "type": "string" },
+        { "internalType": "address", "name": "uploadedBy", "type": "address" },
+        { "internalType": "uint256", "name": "timestamp", "type": "uint256" },
+        { "internalType": "bool", "name": "isActive", "type": "bool" }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "registerDoctor",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        { "internalType": "address", "name": "_doctor", "type": "address" },
+        { "internalType": "string", "name": "_name", "type": "string" },
+        { "internalType": "string", "name": "_institution", "type": "string" }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "registerHospital",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        { "internalType": "address", "name": "_hospital", "type": "address" },
+        { "internalType": "string", "name": "_name", "type": "string" }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "registerPatient",
+      "stateMutability": "nonpayable",
+      "inputs": [{ "internalType": "string", "name": "_name", "type": "string" }],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "registeredAddresses",
+      "stateMutability": "view",
+      "inputs": [{ "internalType": "address", "name": "", "type": "address" }],
+      "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }]
+    },
+    {
+      "type": "function",
+      "name": "revokeAccess",
+      "stateMutability": "nonpayable",
+      "inputs": [{ "internalType": "address", "name": "_grantee", "type": "address" }],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "uploadRecord",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        { "internalType": "address", "name": "_patient", "type": "address" },
+        { "internalType": "string", "name": "_ipfsHash", "type": "string" },
+        { "internalType": "string", "name": "_recordType", "type": "string" },
+        { "internalType": "string", "name": "_description", "type": "string" }
+      ],
+      "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }]
+    },
+    {
+      "type": "function",
+      "name": "users",
+      "stateMutability": "view",
+      "inputs": [{ "internalType": "address", "name": "", "type": "address" }],
+      "outputs": [
+        { "internalType": "string", "name": "name", "type": "string" },
+        { "internalType": "enum EHRSystem.Role", "name": "role", "type": "uint8" },
+        { "internalType": "string", "name": "institution", "type": "string" },
+        { "internalType": "bool", "name": "isActive", "type": "bool" },
+        { "internalType": "uint256", "name": "registeredAt", "type": "uint256" }
+      ]
+    }
+  ]
+}
