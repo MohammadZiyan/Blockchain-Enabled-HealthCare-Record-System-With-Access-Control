@@ -9,7 +9,8 @@
     "deploy:testnet": "hardhat run scripts/deploy.js --network sepolia",
     "node": "hardhat node",
     "frontend": "cd frontend && npm start",
-    "backend": "cd backend && node server.js"
+    "backend": "cd backend && node server.js",
+    "build": "cd Frontend && npm install && npm run build"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^4.0.0",
